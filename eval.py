@@ -2,7 +2,8 @@
 
     python eval.py runs/xxx/best.pt --episodes 100
     python eval.py runs/xxx/best.pt --episodes 30 --q-stats
-    python eval.py runs/xxx/best.pt --pipe-gap 150      # 钉死难度再比
+    python eval.py runs/xxx/best.pt --no-randomize --pipe-gap 150   # 钉死难度再比
+    （--pipe-gap 只在 --no-randomize 时生效；随机化开着时缝隙从 gap_range 采样）
 
 评测走的是 flappy.rollout.evaluate —— 与训练中的定期评测完全同一份代码，
 不存在任何按训练进度短路的分支。
@@ -50,6 +51,10 @@ def main():
         randomize_pipes=a.randomize,
         pipe_gap_range=tuple(a.gap_range) if a.gap_range else None,
         pipe_spacing_range=tuple(a.spacing_range) if a.spacing_range else None)
+    if a.pipe_gap is not None and cfg['randomize_pipes']:
+        print("WARNING: --pipe-gap %d is ignored because pipe randomisation is on "
+              "(gaps are sampled from %s). Add --no-randomize to pin the gap."
+              % (a.pipe_gap, tuple(cfg['pipe_gap_range'])))
 
     random.seed(a.seed)
     np.random.seed(a.seed)

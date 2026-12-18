@@ -3,7 +3,8 @@
     python train.py                      # 完整训练
     python train.py --smoke              # 几分钟的管线自检
     python train.py --max-hours 12       # 到点干净收尾（跑完收尾评测再退出）
-    python train.py --pipe-gap 150       # 放宽难度
+    python train.py --no-randomize --pipe-gap 150   # 固定缝隙并放宽难度
+    （--pipe-gap 只在 --no-randomize 时生效；随机化开着时用 --gap-range 调难度）
 
 产物全部落在 runs/<时间戳>/ 下：
     config.json  episodes.csv  train.csv  eval.csv  run.log
@@ -329,6 +330,14 @@ def main():
                          warmup_decisions=args.warmup,
                          eps_anneal1_decisions=args.anneal1,
                          eps_anneal2_decisions=args.anneal2)
+    if args.pipe_gap is not None and cfg['randomize_pipes']:
+        print('WARNING: --pipe-gap %d is ignored because pipe randomisation is on '
+              '(gaps are sampled from %s). Add --no-randomize to pin the gap, '
+              'or use --gap-range.' % (args.pipe_gap, tuple(cfg['pipe_gap_range'])))
+    # CsvLogger 以 'w' 打开日志、config.json 也会重写：指向已有训练目录会把旧曲线清掉。
+    if args.run_dir and os.path.exists(os.path.join(args.run_dir, 'episodes.csv')):
+        raise SystemExit('--run-dir %s already contains a previous run (episodes.csv); '
+                         'its logs would be overwritten. Pick a new directory.' % args.run_dir)
     train(cfg, args)
 
 

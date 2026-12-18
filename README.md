@@ -281,7 +281,7 @@ experiments/
 | `final.pt` | 收尾模型 + 30 局评测结果 |
 
 存档一律带 `config`，所以 `eval.py` 会自动用**训练时的难度**来评测；
-要跨难度比较就显式加 `--pipe-gap`。
+要跨难度比较就显式加 `--gap-range`，或 `--no-randomize --pipe-gap`（随机化开着时 `--pipe-gap` 不生效）。
 
 ### 实时监控
 

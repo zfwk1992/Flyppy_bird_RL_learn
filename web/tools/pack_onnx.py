@@ -2,6 +2,7 @@
 
 需要本机的 torch + pygame 环境，在**仓库根目录**运行：
     python web/tools/pack_onnx.py
+"""
 
 import os, sys
 import numpy as np, onnx, torch

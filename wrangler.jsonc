@@ -22,8 +22,9 @@
  * 缓存策略仍然由 web/_headers 决定（模型权重与精灵强缓存一天，
  * index.html 不缓存以便随时改文案），那个文件在资源目录里会被自动读取。
  *
- * 部署分支不在这里配，在控制台的 Settings → Build → Branch，必须是 demo/web
- * ——`main` 上没有 web/ 目录。
+ * 部署分支不在这里配，在控制台的 Settings → Build → Branch。demo/web 已合并进
+ * `main`，`main` 上有 web/ 目录；控制台若仍指向 demo/web，在 main 上改网页不会上线，
+ * 请确认控制台里的分支是实际要发布的那个。
  */
 {
   "name": "flyppy-bird-rl-learn",
